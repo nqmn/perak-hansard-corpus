@@ -26,6 +26,26 @@ The PHC is intended for corpus linguistics, natural language processing, legisla
 
 The page count refers to all pages in the source PDFs, including non-speech pages. Segments are extracted units of speech and may not correspond one-to-one with complete speaking turns. In particular, royal addresses can be divided into numbered sections.
 
+## Corpus overview and interactive explorer
+
+![Corpus statistics, speech segments by year and speaker-type distribution](overview.svg)
+
+The chart above is a snapshot computed from the RC11 CSV files. The interactive **Corpus Explorer** (`index.html`) loads the CSV files directly and recalculates its statistics in the browser. It offers keyword and exact-phrase search, year/speaker/constituency filters, optional automatic annotation filters, paginated excerpts, links to original PDF pages, and filtered CSV exports.
+
+### Open the interactive dashboard
+
+On GitHub, the README displays the static chart; interactive search requires **GitHub Pages**. With the files in the repository root, navigate to **Settings → Pages**, select **Deploy from a branch**, choose the main branch and **/(root)**, then save. Use the published site URL shown on the Pages settings screen. The CSVs and `index.html` must remain in the same directory.
+
+To preview locally, start a simple HTTP server in the extracted folder:
+
+```bash
+python -m http.server 8000
+```
+
+Open `http://localhost:8000`. Alternatively, open `index.html` and use **Open local CSVs** to select `segments.csv`, `documents.csv` and optionally `annotations.csv` if local browser file-access restrictions prevent automatic loading.
+
+The dashboard has no external JavaScript dependencies or external search service. Search runs locally in your browser. Counts are descriptive, and automated annotations are not human-validated ground truth.
+
 ## Repository / dataset contents
 
 | File | Description | Records |
@@ -34,6 +54,8 @@ The page count refers to all pages in the source PDFs, including non-speech page
 | `documents.csv` | Source PDF inventory, official URLs, dates, page counts and SHA-256 hashes | 72 |
 | `annotations.csv` | Optional automatically generated speech and issue labels | 18,727 |
 | `README.md` | Dataset documentation, methodology, limitations and integrity checks | — |
+| `index.html` | CSV-driven interactive dashboard for GitHub Pages | — |
+| `overview.svg` | Static overview chart for the GitHub README | — |
 
 The CSV files use UTF-8 with a byte order mark (UTF-8-SIG). Join the core corpus to document metadata using `hansard_id` and to optional annotations using `segment_id`. Both joins have validated keys. For text-only research, `segments.csv` is the primary file; use `documents.csv` for source attribution.
 
@@ -132,7 +154,7 @@ The three CSV files are unchanged, byte for byte, from the full RC11 build archi
 | `annotations.csv` | `9d8d30e3baa13bc8108caf70072d8b7528789adabed0a0d278b49b031986e276` |
 
 
-The archive includes only the corpus CSVs and this README. The original build archive is retained separately.
+The Mendeley dataset-only distribution contains the three corpus CSVs and README. This GitHub Pages distribution also includes the interactive dashboard, static overview chart and static-site configuration. The original build archive is retained separately.
 
 ## Quick start
 

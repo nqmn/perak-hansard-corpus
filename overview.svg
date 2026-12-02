@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="540" viewBox="0 0 1180 540" role="img" aria-labelledby="title desc" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif"><title id="title">Perak Hansard Corpus overview</title><desc id="desc">Dataset summary of 72 documents, 18,727 speech segments, 2,597,817 words and 6,478 source pages. Bar chart by year and speaker type donut chart.</desc>
+<rect x="0" y="0" width="1180" height="540" rx="18" fill="#f3f7f8"/>
+<rect x="0" y="0" width="1180" height="105" rx="18" fill="#153447"/>
+<rect x="0" y="78" width="1180" height="27" rx="0" fill="#153447"/>
+<text x="29" y="35" font-size="13" font-weight="700" fill="#a2dad6" text-anchor="start">PHC   /   CORPUS OVERVIEW</text>
+<text x="29" y="73" font-size="32" font-weight="750" fill="#ffffff" text-anchor="start">Perak Hansard Corpus · 2020–2025</text>
+<rect x="24" y="122" width="274" height="82" rx="10" fill="#fff" stroke="#dbe4e9"/>
+<text x="39" y="147" font-size="12" font-weight="700" fill="#69808d" text-anchor="start">SOURCE DOCUMENTS</text>
+<text x="39" y="181" font-size="29" font-weight="750" fill="#173449" text-anchor="start">72</text>
+<rect x="310" y="122" width="274" height="82" rx="10" fill="#fff" stroke="#dbe4e9"/>
+<text x="325" y="147" font-size="12" font-weight="700" fill="#69808d" text-anchor="start">SPEECH SEGMENTS</text>
+<text x="325" y="181" font-size="29" font-weight="750" fill="#173449" text-anchor="start">18,727</text>
+<rect x="596" y="122" width="274" height="82" rx="10" fill="#fff" stroke="#dbe4e9"/>
+<text x="611" y="147" font-size="12" font-weight="700" fill="#69808d" text-anchor="start">RUNNING WORDS</text>
+<text x="611" y="181" font-size="29" font-weight="750" fill="#173449" text-anchor="start">2,597,817</text>
+<rect x="882" y="122" width="274" height="82" rx="10" fill="#fff" stroke="#dbe4e9"/>
+<text x="897" y="147" font-size="12" font-weight="700" fill="#69808d" text-anchor="start">SOURCE PDF PAGES</text>
+<text x="897" y="181" font-size="29" font-weight="750" fill="#173449" text-anchor="start">6,478</text>
+<rect x="24" y="220" width="660" height="280" rx="12" fill="#fff" stroke="#dbe4e9"/>
+<rect x="698" y="220" width="458" height="280" rx="12" fill="#fff" stroke="#dbe4e9"/>
+<text x="42" y="251" font-size="20" font-weight="700" fill="#173449" text-anchor="start">Speech segments by year</text>
+<text x="42" y="272" font-size="12" font-weight="500" fill="#627383" text-anchor="start">Counts of extracted speech units</text>
+<text x="718" y="251" font-size="20" font-weight="700" fill="#173449" text-anchor="start">Speaker composition</text>
+<text x="718" y="272" font-size="12" font-weight="500" fill="#627383" text-anchor="start">Share of all speech segments</text>
+<line x1="45" y1="460" x2="666" y2="460" stroke="#e5edef" stroke-width="1"/>
+<line x1="45" y1="422.5" x2="666" y2="422.5" stroke="#e5edef" stroke-width="1"/>
+<line x1="45" y1="385.0" x2="666" y2="385.0" stroke="#e5edef" stroke-width="1"/>
+<line x1="45" y1="347.5" x2="666" y2="347.5" stroke="#e5edef" stroke-width="1"/>
+<line x1="45" y1="310" x2="666" y2="310" stroke="#e5edef" stroke-width="1"/>
+<rect x="79" y="423.19716242661445" width="56" height="36.80283757338552" rx="5" fill="#16878b"/>
+<text x="107" y="415.19716242661445" font-size="13" font-weight="650" fill="#173449" text-anchor="middle">1,003</text>
+<text x="107" y="484" font-size="13" font-weight="600" fill="#627383" text-anchor="middle">2020</text>
+<rect x="179" y="355.6824853228963" width="56" height="104.31751467710372" rx="5" fill="#16878b"/>
+<text x="207" y="347.6824853228963" font-size="13" font-weight="650" fill="#173449" text-anchor="middle">2,843</text>
+<text x="207" y="484" font-size="13" font-weight="600" fill="#627383" text-anchor="middle">2021</text>
+<rect x="279" y="342.3997064579256" width="56" height="117.60029354207437" rx="5" fill="#16878b"/>
+<text x="307" y="334.3997064579256" font-size="13" font-weight="650" fill="#173449" text-anchor="middle">3,205</text>
+<text x="307" y="484" font-size="13" font-weight="600" fill="#627383" text-anchor="middle">2022</text>
+<rect x="379" y="327.649217221135" width="56" height="132.35078277886498" rx="5" fill="#16878b"/>
+<text x="407" y="319.649217221135" font-size="13" font-weight="650" fill="#173449" text-anchor="middle">3,607</text>
+<text x="407" y="484" font-size="13" font-weight="600" fill="#627383" text-anchor="middle">2023</text>
+<rect x="479" y="313.9261252446184" width="56" height="146.0738747553816" rx="5" fill="#16878b"/>
+<text x="507" y="305.9261252446184" font-size="13" font-weight="650" fill="#173449" text-anchor="middle">3,981</text>
+<text x="507" y="484" font-size="13" font-weight="600" fill="#627383" text-anchor="middle">2024</text>
+<rect x="579" y="310.0" width="56" height="150.0" rx="5" fill="#16878b"/>
+<text x="607" y="302.0" font-size="13" font-weight="650" fill="#173449" text-anchor="middle">4,088</text>
+<text x="607" y="484" font-size="13" font-weight="600" fill="#627383" text-anchor="middle">2025</text>
+<circle cx="805" cy="375" r="75" fill="none" stroke="#e9f0f2" stroke-width="30"/>
+<circle cx="805" cy="375" r="75" fill="none" stroke="#087e83" stroke-width="30" stroke-dasharray="332.6629055411203 138.57599249734864" stroke-dashoffset="0" transform="rotate(-90 805 375)"/>
+<circle cx="805" cy="375" r="75" fill="none" stroke="#7896b1" stroke-width="30" stroke-dasharray="133.64392521398563 337.5949728244833" stroke-dashoffset="-332.6629055411203" transform="rotate(-90 805 375)"/>
+<circle cx="805" cy="375" r="75" fill="none" stroke="#d29a42" stroke-width="30" stroke-dasharray="4.932067283363054 466.3068307551059" stroke-dashoffset="-466.3068307551059" transform="rotate(-90 805 375)"/>
+<text x="805" y="374" font-size="24" font-weight="750" fill="#173449" text-anchor="middle">18,727</text>
+<text x="805" y="394" font-size="11" font-weight="500" fill="#627383" text-anchor="middle">segments</text>
+<rect x="913" y="304" width="12" height="12" rx="3" fill="#087e83"/>
+<text x="935" y="315" font-size="13" font-weight="650" fill="#173449" text-anchor="start">Legislative member</text>
+<text x="935" y="336" font-size="14" font-weight="650" fill="#627383" text-anchor="start">13,220  ·  70.59%</text>
+<rect x="913" y="367" width="12" height="12" rx="3" fill="#7896b1"/>
+<text x="935" y="378" font-size="13" font-weight="650" fill="#173449" text-anchor="start">Procedural</text>
+<text x="935" y="399" font-size="14" font-weight="650" fill="#627383" text-anchor="start">5,311  ·  28.36%</text>
+<rect x="913" y="430" width="12" height="12" rx="3" fill="#d29a42"/>
+<text x="935" y="441" font-size="13" font-weight="650" fill="#173449" text-anchor="start">Royal address</text>
+<text x="935" y="462" font-size="14" font-weight="650" fill="#627383" text-anchor="start">196  ·  1.05%</text>
+<text x="24" y="525" font-size="12" font-weight="500" fill="#627383" text-anchor="start">Source: PHC RC11 CSV files · Counts describe extracted units, not verified accuracy or speaking time.</text>
+</svg>
