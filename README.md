@@ -154,7 +154,13 @@ print(corpus[["hansard_date", "speaker_name", "text"]].head())
 
 ## Citation and rights
 
-When citing PHC, identify the dataset title and the precise corpus version. Include the permanent repository URL or DOI once assigned. When quoting speech, also cite the corresponding official Hansard and source PDF page.
+Please cite the dataset as follows:
+
+> Mokti, Mohd Adil (2026), “Perak Hansard Corpus (PHC): A Malay-Language Dataset of State Legislative Assembly Proceedings in Malaysia (2020–2025)”, Mendeley Data, V1, doi: 10.17632/3sr4smy9mz.1
+
+**Persistent DOI:** [https://doi.org/10.17632/3sr4smy9mz.1](https://doi.org/10.17632/3sr4smy9mz.1)
+
+Mendeley Data V1 is the repository release version; this dataset package retains the corpus build identifier v1.0-rc11. When quoting speech, also cite the corresponding official Hansard and source PDF page.
 
 The underlying Hansard documents originate from the Perak State Legislative Assembly. This README does not assert that publicly accessible source material is automatically licensed for redistribution. The release's licence and any source redistribution permissions must be confirmed before public dissemination. Respect applicable rights and consider reviewing personal information before publication.
 
