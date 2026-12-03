@@ -75,11 +75,11 @@ section{scroll-margin-top:18px;margin-top:29px}.section-heading{display:flex;ali
 <section id="explorer" role="tabpanel" aria-labelledby="tabExplorer" tabindex="0" hidden><div class="section-heading"><div><h2>Corpus explorer</h2><p>Search speech text and filter results by metadata. Link directly to the corresponding PDF page.</p></div><div><a class="btn" href="./segments.csv" download>↓ Core CSV</a></div></div>
 <div class="card searchpanel"><form id="searchForm"><div class="searchline"><div class="searchbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><label class="visually-hidden" for="query">Search transcript</label><input id="query" type="search" placeholder='e.g. bekalan air luar bandar, "air bersih"' autocomplete="off" disabled></div><button type="submit" class="btn primary" id="searchBtn" disabled>Search</button><button type="button" class="btn" id="reset" disabled>Clear filters</button></div>
 <div class="view-controls"><div class="search-mode-row"><label for="searchMode">Search mode</label><select id="searchMode" aria-describedby="searchHint" disabled><option value="bm25" selected>Ranked search (BM25)</option><option value="phrase">Exact phrase</option><option value="keywords">All keywords (original)</option></select></div><div class="search-mode-row"><label for="resultView">Result view</label><select id="resultView" aria-describedby="contextNote" disabled><option value="discussion" selected>Contextual discussion</option><option value="segments">Individual segments</option></select></div><div class="search-mode-row" id="contextMatchControl"><label for="contextMatch">Context match (BM25)</label><select id="contextMatch" aria-describedby="contextNote" disabled><option value="close" selected>Close key terms (40 words)</option><option value="all">All key terms in a segment</option><option value="any">Any BM25 word</option></select></div><div class="search-mode-row" id="contextTypeControl"><label for="contextType">Discussion type</label><select id="contextType" aria-describedby="contextNote" disabled><option value="" selected>All transcript blocks</option><option value="question">Oral question sessions</option><option value="debate">Debate / speech blocks</option><option value="nearby">Nearby transcript</option></select></div></div>
-<div class="filters"><div class="filter"><label for="yearFilter">Year</label><select id="yearFilter" disabled><option value="">All years</option></select></div><div class="filter"><label for="typeFilter">Speaker type</label><select id="typeFilter" disabled><option value="">All speaker types</option></select></div><div class="filter"><label for="speakerFilter">Speaker</label><select id="speakerFilter" disabled><option value="">All speakers</option></select></div><div class="filter"><label for="dunFilter">Constituency (DUN)</label><select id="dunFilter" disabled><option value="">All constituencies</option></select></div></div><div class="filters" id="annotationFilters" hidden style="display:none"><div class="filter"><label for="labelFilter">Speech function (automatic)</label><select id="labelFilter"><option value="">All functions</option></select></div><div class="filter"><label for="issueFilter">Issue category (automatic)</label><select id="issueFilter"><option value="">All issue categories</option></select></div></div><p class="hint" id="searchHint">BM25 ranks speech segments by matching whole words, term rarity and segment length. Quoted phrases are required matches. Optional NLP labels are rule-based, not ground truth.</p><p class="context-note" id="contextNote">Contextual discussion lists recent transcript blocks first and keeps their original speaking order. Search matches and surrounding turns are labelled separately. Groups are inferred, not verified question–answer pairs.</p></form></div>
+<div class="filters"><div class="filter"><label for="yearFilter">Year</label><select id="yearFilter" disabled><option value="">All years</option></select></div><div class="filter"><label for="typeFilter">Speaker type</label><select id="typeFilter" disabled><option value="">All speaker types</option></select></div><div class="filter"><label for="speakerFilter">Speaker</label><select id="speakerFilter" disabled><option value="">All speakers</option></select></div><div class="filter"><label for="dunFilter">Constituency (DUN)</label><select id="dunFilter" disabled><option value="">All constituencies</option></select></div></div><div class="filters" id="annotationFilters" hidden style="display:none"><div class="filter"><label for="labelFilter">Speech function (automatic)</label><select id="labelFilter"><option value="">All functions</option></select></div><div class="filter"><label for="issueFilter">Issue category (automatic)</label><select id="issueFilter"><option value="">All issue categories</option></select></div></div><p class="hint" id="searchHint">BM25 ranks speech segments by matching whole words, term rarity and segment length. Quoted phrases are required matches. Optional NLP labels are rule-based, not ground truth.</p><p class="context-note" id="contextNote">Contextual discussion shows topic-focused exchanges, newest first, in original transcript order. Full source blocks can be expanded when needed. Links and roles are inferred, not verified question–answer pairs.</p></form></div>
 <div class="results-top"><div class="result-info" id="resultInfo" role="status" aria-live="polite">Loading corpus…</div><div class="sort"><label for="sortOrder">Sort</label><select id="sortOrder" disabled><option value="relevance">Relevance</option><option value="newest" selected>Newest first</option><option value="oldest">Oldest first</option><option value="longest">Longest speech</option></select><label for="perPage">Show</label><select id="perPage" disabled><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option><option value="50">50</option></select><button class="btn" id="export" disabled>↓ Export results</button></div></div>
 <div class="result-list" id="results"><div class="empty">Awaiting corpus data.</div></div>
 <div class="pager"><span id="pageInfo">—</span><div><button class="btn" id="prev" disabled>← Previous</button><button class="btn" id="next" disabled>Next →</button></div></div></section>
-<section id="about"><div class="section-heading"><div><h2>About & citation</h2><p>Source provenance and research limitations</p></div></div><div class="about"><article class="card panel"><h3>Research resource</h3><p>PHC is derived from official Perak State Legislative Assembly Hansard PDFs. The corpus uses rule-based text cleaning, speech segmentation, speaker identification and constituency resolution. Word counts are whitespace-delimited. Counts reflect extracted segments, not necessarily whole speaking turns.</p><p>Contextual discussion is a deterministic, rule-based reconstruction of transcript blocks using procedural markers and the source segment order. Related-looking turns are not verified question–answer pairs, and a long debate or multi-topic speech may contain unrelated material. Search matches and context-only turns are distinguished; consult the source PDF to confirm the relationship.</p><p>Automated annotations are provisional. Transcription, speaker attribution and segmentation accuracy have not yet been measured through adjudicated human validation. Unresolved constituencies are explicitly flagged.</p><p><a href="./README.md" target="_blank">Dataset documentation ↗</a> · <a href="./documents.csv" download>Source metadata CSV</a> · <a href="./annotations.csv" download>Optional annotation CSV</a></p></article><article class="card panel"><h3>Cite the corpus</h3><div class="cite" id="citation">Mokti, Mohd Adil (2026), “Perak Hansard Corpus (PHC): A Malay-Language Dataset of State Legislative Assembly Proceedings in Malaysia (2020–2025)”, Mendeley Data, V1, doi: 10.17632/3sr4smy9mz.1</div><p><a href="https://doi.org/10.17632/3sr4smy9mz.1" target="_blank" rel="noopener">doi: 10.17632/3sr4smy9mz.1 ↗</a></p><p>Researchers interested in reproduction, validation or further NLP development are invited to contact the dataset author, Mohd Adil Mokti, via the dataset record or repository contact channels.</p><button class="btn" id="copyCitation">Copy citation</button></article></div></section>
+<section id="about"><div class="section-heading"><div><h2>About & citation</h2><p>Source provenance and research limitations</p></div></div><div class="about"><article class="card panel"><h3>Research resource</h3><p>PHC is derived from official Perak State Legislative Assembly Hansard PDFs. The corpus uses rule-based text cleaning, speech segmentation, speaker identification and constituency resolution. Word counts are whitespace-delimited. Counts reflect extracted segments, not necessarily whole speaking turns.</p><p>Contextual discussion reconstructs source transcript blocks using procedural markers and source segment order. By default, it displays focused exchanges centred on matching turns, with only nearby question or response turns supported by linkage cues. The full source block is available on demand. Related-looking turns are not verified question–answer pairs; co-occurrence does not establish a shared topic, and multi-topic speeches may still contain unrelated material. Consult the source PDF to confirm relationships.</p><p>Automated annotations are provisional. Transcription, speaker attribution and segmentation accuracy have not yet been measured through adjudicated human validation. Unresolved constituencies are explicitly flagged.</p><p><a href="./README.md" target="_blank">Dataset documentation ↗</a> · <a href="./documents.csv" download>Source metadata CSV</a> · <a href="./annotations.csv" download>Optional annotation CSV</a></p></article><article class="card panel"><h3>Cite the corpus</h3><div class="cite" id="citation">Mokti, Mohd Adil (2026), “Perak Hansard Corpus (PHC): A Malay-Language Dataset of State Legislative Assembly Proceedings in Malaysia (2020–2025)”, Mendeley Data, V1, doi: 10.17632/3sr4smy9mz.1</div><p><a href="https://doi.org/10.17632/3sr4smy9mz.1" target="_blank" rel="noopener">doi: 10.17632/3sr4smy9mz.1 ↗</a></p><p>Researchers interested in reproduction, validation or further NLP development are invited to contact the dataset author, Mohd Adil Mokti, via the dataset record or repository contact channels.</p><button class="btn" id="copyCitation">Copy citation</button></article></div></section>
 </main><footer><div class="wrap foot"><span>Perak Hansard Corpus · Mendeley Data V1 · Corpus build v1.0-rc11</span><span>CSV-driven · No external analytics or search service · <a href="https://dewan.perak.gov.my/penyata-rasmi/" target="_blank" rel="noopener">Official Hansard index ↗</a></span></div></footer>
 <script>
 'use strict';
@@ -336,60 +336,126 @@ function explicitQuestionCue(s){
  return numberedQuestion(s)||/\b(?:soalan tambahan saya|soalan saya|saya ingin bertanya|saya nak tanya|saya hendak bertanya)\b/.test(start)&&!/\b(?:atas soalan tambahan|menjawab soalan)\b/.test(start);
 }
 function inferDiscussionRoles(g){
- if(g.kind!=='question')return {opening:null,responder:null};
+ if(g.kind==='nearby')return {opening:null,responder:null};
  const members=g.turns.filter(s=>s.speaker_type==='member');
  const first=members[0];if(!first)return {opening:null,responder:null};
- const opening=explicitQuestionCue(first)||annos.get(first.segment_id)?.speech_type==='soalan'?first:null;
+ const opening=isQuestionTurn(first)?first:null;
  if(!opening)return {opening:null,responder:null};
  // Prefer evidence of a response in the immediately following distinct
  // member turn. Speaker continuity is only a contextual cue, not proof.
- const next=members.slice(1).find(s=>s.speaker_name!==opening.speaker_name);
- const response=next&&!explicitQuestionCue(next)&&(annos.get(next.segment_id)?.speech_type==='jawapan'||/\b(?:untuk makluman|bagi menjawab|jawapan bagi|jawapan kepada|sukacita saya)\b/.test(next._search.slice(0,500)))?next:null;
+ let response=null;
+ for(const next of members.slice(1,5)){
+  if(next.speaker_name===opening.speaker_name)continue;
+  if(linkedReply(opening,next,g.sourceBlock??g,false)){response=next;break}
+  if(next._words>15)break;
+ }
  return {opening,responder:response?.speaker_name??null,responseStart:response?g.turns.indexOf(response):-1};
 }
 function groupRole(s,g,position){
  if(s.speaker_type==='procedural')return 'Chair / procedure';
  if(s.speaker_type==='royal')return 'Royal address';
- if(g.kind==='question'){
+ if(g.kind!=='nearby'){
   const a=annos.get(s.segment_id),roles=g.roles??(g.roles=inferDiscussionRoles(g));
-  if(roles.opening===s)return explicitQuestionCue(s)?'Opening question (recorded cue)':'Possible opening question (auto)';
+  if(roles.opening===s)return 'Question / follow-up (inferred cue)';
   if(roles.responder&&s.speaker_name===roles.responder&&position>=roles.responseStart)return 'Possible response (speaker continuity)';
-  if(explicitQuestionCue(s))return 'Question / follow-up (recorded cue)';
-  if(a?.speech_type==='jawapan')return 'Possible response (auto)';
-  if(a?.speech_type==='soalan')return 'Possible question (auto)';
-  return 'Member turn';
+  if(isQuestionTurn(s))return 'Question / follow-up (inferred cue)';
+  if(a?.speech_type==='jawapan'&&g.kind==='question')return 'Possible response (auto)';
+  if(a?.speech_type==='soalan'&&g.kind==='question')return 'Possible question (auto)';
+  return g.kind==='debate'?'Debate / member turn':'Member turn';
  }
  return g.kind==='debate'?'Debate / member turn':'Member turn';
+}
+// Focused discussion v2. Preserve the coarse document-local source block for
+// provenance, but show only matching exchanges. Unrelated earlier subquestions
+// are never prepended just because they share an oral-question or debate block.
+function isQuestionTurn(s){
+ if(s.speaker_type!=='member'||s._words>350)return false;
+ const t=s._search.slice(0,750);
+ if(/\b(?:menjawab soalan|jawapan kepada soalan|terima kasih (?:kepada )?[^.]{0,45}atas soalan tambahan)\b/.test(t)&&!/(?:soalan (?:tambahan )?saya|soalan saya ialah|saya (?:nak|ingin|hendak) tanya)\b/.test(t))return false;
+ return numberedQuestion(s)||explicitQuestionCue(s)||/\b(?:soalan (?:tambahan|untuk|kepada|fakta|yang saya)|satu soalan|saya (?:ingin|nak|hendak|mahu|mohon) (?:tanya|bertanya|penjelasan|mendapatkan penjelasan)|apakah|adakah|bilakah|bagaimanakah|berapakah)\b/.test(t)
+  || (annos.get(s.segment_id)?.speech_type==='soalan'&&/\b(?:persoalan saya|soalan saya|saya nak tanya|apakah|adakah|bilakah|bagaimanakah|berapakah)\b/.test(s._search))
+  || (annos.get(s.segment_id)?.speech_type==='soalan'&&s._words<=130&&/\?/.test(s.text));
+}
+function addressTo(question,response){
+ const t=' '+wordTokens(response._search.slice(0,600)).join(' ')+' ';
+ const names=[question.dun,question.speaker_name].filter(Boolean).map(n=>' '+wordTokens(n).join(' ')+' ');
+ return names.some(n=>n.trim()&&t.includes(n));
+}
+function responseCue(s){
+ const t=s._search.slice(0,700);
+ return annos.get(s.segment_id)?.speech_type==='jawapan'||/\b(?:untuk makluman|bagi menjawab|menjawab soalan|jawapan (?:kepada|bagi)|terima kasih (?:kepada )?(?:yang berhormat|yb|adun)|sukacita saya|saya (?:percaya|akan|telah|rasa|ingin menjelaskan))\b/.test(t);
+}
+function linkedReply(q,r,block,answerIsAnchor){
+ if(!q||!r||q.speaker_type!=='member'||r.speaker_type!=='member'||q.speaker_name===r.speaker_name||!isQuestionTurn(q))return false;
+ // Numbered floor question (often just "soalan nombor X") followed
+ // by a reply in an oral-question block, not a general debate.
+ if(block.kind==='question'&&numberedQuestion(q)&&q._words<=65&&responseCue(r)&&!isQuestionTurn(r))return true;
+ // Do not attach preceding unrelated questions to multi-topic answer anchors
+ // when the closest matching words occur well after the reply's opening.
+ const span=contextWindows.get(r._index);
+ if(answerIsAnchor&&span&&span.start>800)return false;
+ return addressTo(q,r)&&responseCue(r)&&(!isQuestionTurn(r)||annos.get(r.segment_id)?.speech_type==='jawapan');
+}
+function bridgeable(block,left,right){
+ if(right-left>4)return false;
+ const l=block.turns[left],r=block.turns[right];
+ return block.turns.slice(left+1,right).every(s=>s.speaker_type==='procedural'||s._words<=15||
+  ((s.speaker_name===l.speaker_name||s.speaker_name===r.speaker_name)&&s._words<=65&&!isQuestionTurn(s)));
+}
+function focusIntervals(block,positions){
+ const sorted=[...new Set(positions)].sort((a,b)=>a-b),ranges=[];
+ for(const pos of sorted){
+  const prev=ranges[ranges.length-1];
+  if(prev&&bridgeable(block,prev[1]-1,pos))prev[1]=pos+1;
+  else ranges.push([pos,pos+1]);
+ }
+ // Include a nonmatching adjacent substantive question/reply only with an
+ // explicit question/response linkage cue. Intervening short chair turns
+ // are retained, but no arbitrary fixed window or entire block is added.
+ for(const range of ranges){
+  const [start,end]=range,first=block.turns[start],last=block.turns[end-1];
+  if(first.speaker_type==='member'){
+   for(let j=start-1;j>=Math.max(0,start-3);j--){
+    const p=block.turns[j];
+    if(p.speaker_type==='procedural')continue;
+    if(linkedReply(p,first,block,true))range[0]=j;
+    break;
+   }
+  }
+  if(last.speaker_type==='member'){
+   for(let j=end;j<Math.min(block.turns.length,end+3);j++){
+    const r=block.turns[j];
+    if(r.speaker_type==='procedural')continue;
+    if(linkedReply(last,r,block,false))range[1]=j+1;
+    break;
+   }
+  }
+ }
+ // Adjacent independent exchanges stay separate; overlapping focused
+ // ranges are combined so no transcript segment is exported twice.
+ const merged=[];
+ for(const range of ranges.sort((a,b)=>a[0]-b[0])){
+  const prev=merged[merged.length-1];
+  if(prev&&range[0]<prev[1])prev[1]=Math.max(prev[1],range[1]);
+  else merged.push(range);
+ }
+ return merged;
 }
 function buildContextResults(hits,plan){
  if(!discussionIndex)discussionIndex=buildDiscussionIndex();
  const perBlock=new Map(),matchSet=new Set(hits.map(s=>s._index));
  for(const s of hits){
-  const item=discussionIndex.blockOf.get(s._index);
-  if(!item)continue;
-  const {block,position}=item;
-  if(!perBlock.has(block))perBlock.set(block,[]);
-  perBlock.get(block).push(position);
+  const item=discussionIndex.blockOf.get(s._index);if(!item)continue;
+  const {block,position}=item;if(!perBlock.has(block))perBlock.set(block,[]);perBlock.get(block).push(position);
  }
  const out=[];
- function add(block,start,end){
-  const turns=block.turns.slice(start,end),matches=turns.filter(s=>matchSet.has(s._index));
-  if(!matches.length)return;
-  const score=Math.max(...matches.map(s=>activeSearch.scores?.get(s._index)||0));
-  const kind=block.kind;
-  const first=turns[0],last=turns[turns.length-1];
-  out.push({id:'ctx-'+first.segment_id,doc:block.doc,date:first.hansard_date,kind,cue:block.cue,turns,matches,matchSet:new Set(matches.map(s=>s._index)),score,firstSequence:sequenceNumber(first)??first._index,firstPage:first.page_start,lastPage:last.page_end});
- }
  for(const [block,positions] of perBlock){
-  // Recognized blocks retain all original turns; unknown stretches are restricted
-  // to small surrounding windows (2 preceding, 3 following), merged when overlapping.
-  if(block.kind!=='nearby'){add(block,0,block.turns.length);continue}
-  const intervals=[...positions].sort((a,b)=>a-b).map(p=>[Math.max(0,p-2),Math.min(block.turns.length,p+4)]);
-  const merged=[];
-  for(const interval of intervals){
-   const prev=merged[merged.length-1];if(prev&&interval[0]<=prev[1])prev[1]=Math.max(prev[1],interval[1]);else merged.push(interval);
+  for(const [start,end] of focusIntervals(block,positions)){
+   const turns=block.turns.slice(start,end),matches=turns.filter(s=>matchSet.has(s._index));
+   if(!matches.length)continue;
+   const score=Math.max(...matches.map(s=>activeSearch.scores?.get(s._index)||0)),first=turns[0],last=turns[turns.length-1];
+   out.push({id:'ctx-'+first.segment_id,sourceContextId:'ctx-'+block.id,sourceBlock:block,doc:block.doc,date:first.hansard_date,kind:block.kind,cue:block.cue,turns,matches,matchSet:new Set(matches.map(s=>s._index)),focusSet:new Set(turns.map(s=>s._index)),score,firstSequence:sequenceNumber(first)??first._index,firstPage:first.page_start,lastPage:last.page_end});
   }
-  for(const [start,end] of merged)add(block,start,end);
  }
  const newest=(a,b)=>b.date.localeCompare(a.date)||a.doc.localeCompare(b.doc)||a.firstSequence-b.firstSequence;
  const order=$('sortOrder').value;
@@ -405,34 +471,30 @@ function renderContextResults(){
  }
  for(const g of contextResults.slice(start,end)){
   const article=make('article','discussion-card'),head=make('div','discussion-head'),title=make('div','discussion-title');
-  const tags=make('div','tags');tags.append(make('span','tag discussion-kind',contextKinds[g.kind]),make('span','tag',fmt(g.matches.length)+' matching '+(g.matches.length===1?'segment':'segments')),make('span','tag',fmt(g.turns.length)+' transcript '+(g.turns.length===1?'segment':'segments')));
+  const tags=make('div','tags');tags.append(make('span','tag discussion-kind',contextKinds[g.kind]),make('span','tag',fmt(g.matches.length)+' matching '+(g.matches.length===1?'segment':'segments')),make('span','tag',fmt(g.turns.length)+' focused '+(g.turns.length===1?'segment':'segments')));
   const opener=g.turns.find(s=>s.speaker_type==='member');
   title.append(tags,make('h3','',g.date+' · PDF p. '+g.firstPage+(g.firstPage!==g.lastPage?'–'+g.lastPage:'')));
   if(opener)title.append(make('div','discussion-subtitle','First member: '+(opener.speaker_name||'Unknown')+(opener.dun?' · '+opener.dun:'')));
-  const explanation=g.kind==='nearby'?'No clear procedural boundary; adjacent turns are included for context, not asserted to be related.':g.cue+' · inferred transcript block; may cover multiple issues.';
+  const explanation='Focused exchange: matching segments and directly linked nearby turns. Source block: '+fmt(g.sourceBlock.turns.length)+' segments'+(g.kind==='nearby'?' (boundary uncertain).':'. Context and question–response roles are inferred.');
   title.append(make('div','discussion-subtitle',explanation));head.append(title);
   const link=safeSource(docs.get(g.doc),g.firstPage);if(link){const a=make('a','btn discussion-link','Source PDF ↗');a.href=link;a.target='_blank';a.rel='noopener noreferrer';head.append(a)}
   article.append(head);
-  const timeline=make('div','discussion-timeline'),full=g.turns.length<=14;
-  const shown=new Set();
-  if(!full){for(let i=0;i<Math.min(4,g.turns.length);i++)shown.add(i);for(let i=0;i<g.turns.length;i++)if(g.matchSet.has(g.turns[i]._index))for(let j=Math.max(0,i-1);j<=Math.min(g.turns.length-1,i+2);j++)shown.add(j)}
-  let expanded=full;
+  const timeline=make('div','discussion-timeline');let showSource=false;
   function paint(){
-   timeline.replaceChildren();let skipped=0;
-   function gap(){if(skipped){timeline.append(make('div','discussion-gap',fmt(skipped)+' intervening transcript '+(skipped===1?'segment':'segments')+' — expand to view'));skipped=0}}
-   for(let i=0;i<g.turns.length;i++){
-    if(!expanded&&!shown.has(i)){skipped++;continue}
-    gap();const s=g.turns[i],matched=g.matchSet.has(s._index),turn=make('div','discussion-turn'+(matched?' matched-turn':'')),top=make('div','turn-head'),left=make('div'),badges=make('div','tags');
-    left.append(make('span','turn-number',String(i+1).padStart(2,'0')),make('strong','turn-speaker',s.speaker_name||'Unknown speaker'));
+   timeline.replaceChildren();const visible=showSource?g.sourceBlock.turns:g.turns;
+   if(showSource)timeline.append(make('div','context-note','Full source block — some turns discuss other topics. Focused exchange turns are marked; use the PDF to confirm any inferred relationship.'));
+   for(let i=0;i<visible.length;i++){
+    const s=visible[i],inFocus=g.focusSet.has(s._index),matched=g.matchSet.has(s._index),turn=make('div','discussion-turn'+(matched?' matched-turn':'')),top=make('div','turn-head'),left=make('div'),badges=make('div','tags');
+    left.append(make('span','turn-number',String(sequenceNumber(s)??i+1).padStart(4,'0')),make('strong','turn-speaker',s.speaker_name||'Unknown speaker'));
     if(s.dun)left.append(make('span','turn-dun',' · '+s.dun));
     top.append(left,make('span','turn-page','PDF p. '+s.page_start+(s.page_start!==s.page_end?'–'+s.page_end:'')));turn.append(top);
-    badges.append(make('span','tag',groupRole(s,g,i)));
+    badges.append(make('span','tag',inFocus?groupRole(s,g,g.turns.indexOf(s)):'Source turn (outside focus)'));
     const anno=annos.get(s.segment_id);if(anno?.speech_type)badges.append(make('span','tag','Auto: '+anno.speech_type));
     if(matched){badges.append(make('span','tag match-tag','Search match'));const score=activeSearch.scores?.get(s._index);if(plan.mode==='bm25'&&Number.isFinite(score))badges.append(make('span','tag score-tag','BM25: '+score.toFixed(3)));else if(plan.mode==='phrase'&&Number.isFinite(score))badges.append(make('span','tag score-tag',fmt(score)+' phrase '+(score===1?'match':'matches')));
      if(plan.mode==='bm25'){
       const span=contextWindows.get(s._index);if(span&&significantTerms(plan).length>1)badges.append(make('span','tag',fmt(span.words)+'-word term window'));
      }
-    }else badges.append(make('span','tag context-tag','Context only'));
+    }else badges.append(make('span','tag context-tag',inFocus?'Linked / intervening context':'Outside focused exchange'));
     turn.append(badges);
     const txt=make('div','transcript'),short=matched?contextSnippet(s,plan):(s.text.length>340?s.text.slice(0,340).replace(/\s+\S*$/,'')+' …':s.text);
     if(matched)appendHighlighted(txt,short,plan);else txt.textContent=short;
@@ -440,10 +502,10 @@ function renderContextResults(){
     if(pdf){const a=make('a','small-link','PDF page ↗');a.href=pdf;a.target='_blank';a.rel='noopener noreferrer';meta.append(a)}
     if(short!==s.text){const b=make('button','small-link','Read full speech');b.type='button';let opened=false;b.onclick=()=>{opened=!opened;txt.replaceChildren();if(matched)appendHighlighted(txt,opened?s.text:short,plan);else txt.textContent=opened?s.text:short;b.textContent=opened?'Show excerpt':'Read full speech';b.setAttribute('aria-expanded',String(opened))};b.setAttribute('aria-expanded','false');meta.append(b)}
     const id=make('span','',s.segment_id);id.style.overflowWrap='anywhere';meta.append(id);turn.append(meta);timeline.append(turn);
-   }gap();
+   }
   }
   paint();article.append(timeline);
-  if(!full){const btn=make('button','btn context-expand','Show all '+fmt(g.turns.length)+' transcript segments');btn.type='button';btn.setAttribute('aria-expanded','false');btn.onclick=()=>{expanded=!expanded;paint();btn.textContent=expanded?'Show concise timeline':'Show all '+fmt(g.turns.length)+' transcript segments';btn.setAttribute('aria-expanded',String(expanded))};article.append(btn)}
+  if(g.sourceBlock.turns.length>g.turns.length){const btn=make('button','btn context-expand','View full source block ('+fmt(g.sourceBlock.turns.length)+' segments)');btn.type='button';btn.setAttribute('aria-expanded','false');btn.onclick=()=>{showSource=!showSource;paint();btn.textContent=showSource?'Show focused exchange ('+fmt(g.turns.length)+' segments)':'View full source block ('+fmt(g.sourceBlock.turns.length)+' segments)';btn.setAttribute('aria-expanded',String(showSource))};article.append(btn)}
   $('results').append(article);
  }
  $('pageInfo').textContent=total?'Showing '+fmt(start+1)+'–'+fmt(end)+' of '+fmt(total)+' discussions · Page '+fmt(page)+' / '+fmt(totalPages):'0 matching discussions';
@@ -466,7 +528,7 @@ function updateSearchHint(){
  if(discussion){
   const focus=$('contextMatch').value;
   const rule=mode==='bm25'?(focus==='close'?'Close key terms requires all distinct key words (excluding common function words) within a 40-word window in one segment. ':focus==='all'?'All key terms requires all distinct key words (excluding common function words) in one segment. ':'Any BM25 word keeps the original broad candidate set. '):'The selected search mode identifies matching segments. ';
-  $('contextNote').textContent=rule+'Discussion blocks are inferred from procedural cues and original Hansard order, not verified question–answer links. Co-occurrence does not establish a shared topic. Filters apply to search matches; context may include other speakers or labels. Without a query, browse individual segments.';
+  $('contextNote').textContent=rule+'Focused exchanges display matching turns and nearby question or response turns when linkage cues exist, in original chronological order. Full source blocks remain expandable and may contain other topics. Contextual links are inferred, not verified; co-occurrence does not establish a shared topic. Filters apply to matches. Export includes focused exchanges only. Without a query, browse individual segments.';
  }
 }
 function applyFilters(){
@@ -492,7 +554,7 @@ function applyFilters(){
  contextResults=contextMode()?buildContextResults(filtered,plan):[];
  if(contextMode()){
   const contextTotal=contextResults.reduce((n,g)=>n+g.turns.length,0);
-  $('resultInfo').replaceChildren(make('strong','',fmt(contextResults.length)+' matching discussions'),document.createTextNode(' · '+fmt(filtered.length)+' matching segments · '+fmt(contextTotal)+' transcript segments incl. context · '+fmt(foundDocs)+' documents'+method));
+  $('resultInfo').replaceChildren(make('strong','',fmt(contextResults.length)+' matching discussions'),document.createTextNode(' · '+fmt(filtered.length)+' matching segments · '+fmt(contextTotal)+' focused segments incl. context · '+fmt(foundDocs)+' documents'+method));
   $('export').textContent='↓ Export discussions';
  }else{
   $('resultInfo').replaceChildren(make('strong','',fmt(filtered.length)+' matching segments'),document.createTextNode(' · '+fmt(foundDocs)+' documents · '+fmt(foundWords)+' words'+method));
@@ -569,11 +631,11 @@ function exportFiltered(){
  if(!filtered.length)return;
  let fields=coreFields,rows=filtered,filename='PHC_search_results.csv';
  if(contextMode()){
-  const extra=['context_id','context_type','context_order','context_role','search_match','search_mode','match_score','key_term_window_words'];
+  const extra=['context_id','source_context_id','context_type','context_order','context_role','search_match','search_mode','match_score','key_term_window_words'];
   fields=[...extra,...coreFields];filename='PHC_discussions.csv';
   rows=contextResults.flatMap(g=>g.turns.map((s,i)=>{
    const match=g.matchSet.has(s._index),score=match?activeSearch.scores?.get(s._index):null;
-   return {...s,context_id:g.id,context_type:g.kind,context_order:i+1,context_role:groupRole(s,g,i),search_match:match?'1':'0',search_mode:activeSearch.plan.mode,match_score:match&&activeSearch.plan.mode!=='keywords'&&Number.isFinite(score)?score:'',key_term_window_words:contextWindows.get(s._index)?.words??''};
+   return {...s,context_id:g.id,source_context_id:g.sourceContextId,context_type:g.kind,context_order:i+1,context_role:groupRole(s,g,i),search_match:match?'1':'0',search_mode:activeSearch.plan.mode,match_score:match&&activeSearch.plan.mode!=='keywords'&&Number.isFinite(score)?score:'',key_term_window_words:contextWindows.get(s._index)?.words??''};
   }));
  }
  const lines=[fields.join(','),...rows.map(s=>fields.map(k=>csvValue(s[k])).join(','))];
